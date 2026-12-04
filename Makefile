@@ -1,5 +1,6 @@
-# Local entry points for the diagnostics product. CI runs `lint`, `test` and
-# `acceptance`, one step per target; nothing here pushes or publishes.
+# Local entry points for the diagnostics product. CI runs `lint`, `test`,
+# `acceptance` and `pack`, one step per target; nothing here pushes or
+# publishes.
 SHELL := /bin/sh
 GO ?= go
 
