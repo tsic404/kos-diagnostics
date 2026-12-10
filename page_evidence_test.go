@@ -1,10 +1,10 @@
-// Package diagtc12 verifies DIAG-TC-12: an application whose entry is unreachable
-// is shown segment by segment along the reference path, the extension object's
-// segment sits at the link its adapter declares and names the declared source
-// with an observation time, and every evidence entry tells fact from inference
-// while the reason points at a concrete object (DIAG-AC-6, DIAG-C-1,
-// KOSD-C-26).
-package diagtc12
+// Package diagnostics_test verifies that an application whose entry is
+// unreachable is shown segment by segment along the reference path: the
+// extension object's segment sits at the link its adapter declares and names
+// the declared source with an observation time, every evidence entry tells
+// fact from inference, and the reason points at a concrete object (DIAG-TC-12,
+// DIAG-AC-6, DIAG-C-1, KOSD-C-26).
+package diagnostics_test
 
 import (
 	"context"
@@ -17,7 +17,7 @@ import (
 	"github.com/tsic404/kos-diagnostics/tests/acceptance/fixture"
 )
 
-func TestTC12EvidenceChain(t *testing.T) {
+func TestReadOfTheUnreachableApplication__ShowsEverySegmentWithItsSourceAndBasis(t *testing.T) {
 	world := fixture.Start(t)
 	page, failure := world.NewShell(t).Service().Read(context.Background(), fixture.Session(), product.PageDiagnostics)
 	if failure != nil {

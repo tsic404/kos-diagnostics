@@ -1,4 +1,4 @@
-// Package diagtc90 verifies DIAG-TC-90: with one evidence source unreadable,
+// Package unreadableevidence verifies DIAG-TC-90: with one evidence source unreadable,
 // the diagnostics page keeps the readable evidence in place, marks only the
 // affected segment with the source and the reason it could not be read, tells a
 // source failure apart from the object's own abnormality, and offers a
@@ -6,7 +6,7 @@
 // reason and offers none. The page carries no modification entry, and a session
 // without access does not see the target (DIAG-AC-45, DIAG-C-1, DIAG-C-2,
 // KOSD-C-26, KOSD-C-59).
-package diagtc90
+package unreadableevidence
 
 import (
 	"context"
@@ -32,7 +32,7 @@ import (
 	"github.com/tsic404/kos-diagnostics/tests/acceptance/fixture"
 )
 
-func TestTC90UnreadableEvidenceAndExportState(t *testing.T) {
+func TestEvidenceRead__ReportsUnreadableSourcesAndExportState(t *testing.T) {
 	world := fixture.Start(t)
 	session := fixture.Session()
 	ctx := context.Background()
@@ -300,7 +300,7 @@ func TestTC90UnreadableEvidenceAndExportState(t *testing.T) {
 	}
 }
 
-func TestTC90UnauthorizedSessionDoesNotSeeTarget(t *testing.T) {
+func TestEvidenceRead__HidesTargetsFromAnUnauthorizedSession(t *testing.T) {
 	world := fixture.Start(t)
 	ctx := context.Background()
 

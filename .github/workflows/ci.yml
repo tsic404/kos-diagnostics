@@ -41,5 +41,8 @@ jobs:
       - name: Acceptance suite
         run: make acceptance
 
+      - name: Coverage (production source, fail under 80%)
+        run: make coverage
+
       - name: Extension package
         run: make pack

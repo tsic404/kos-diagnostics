@@ -1,9 +1,9 @@
-// Package diagtc13 verifies DIAG-TC-13: stopping the extension that provides a
+// Package adapterunavailable verifies DIAG-TC-13: stopping the extension that provides a
 // diagnostic adapter marks only that adapter's segment unobservable — the other
 // segments are still given — and the diagnostic bundle still carries the five
 // content classes with the same chain (DIAG-AC-6, DIAG-C-1, KOSD-C-26,
 // KOSD-C-28).
-package diagtc13
+package adapterunavailable
 
 import (
 	"context"
@@ -20,7 +20,7 @@ import (
 	"github.com/tsic404/kos-diagnostics/tests/acceptance/fixture"
 )
 
-func TestTC13AdapterUnavailable(t *testing.T) {
+func TestEvidenceChain__MarksAnUnavailableAdapterSegment(t *testing.T) {
 	world := fixture.Start(t)
 	session := fixture.Session()
 	ctx := context.Background()

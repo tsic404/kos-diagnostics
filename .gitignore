@@ -1,1 +1,4 @@
 dist/
+
+# coverage reports produced by `make coverage`
+coverage.out
