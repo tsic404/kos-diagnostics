@@ -1,11 +1,11 @@
-// Package diagtc1 verifies DIAG-TC-1: every display item of the diagnostics page
+// Package pageandexport verifies DIAG-TC-1: every display item of the diagnostics page
 // carries its source type and the source that resolves it, the degradation item
 // states the rule and the objects it judged, the blocked item lists the concrete
 // objects that hold an uninstall, the page offers no modification entry besides
 // the export, exporting leaves every object field-identical, and disabling the
 // component withdraws the page and its export entry while another product's page
 // stays visible (DIAG-AC-1, DIAG-C-1, KOSD-C-28, KOSD-C-53).
-package diagtc1
+package pageandexport
 
 import (
 	"context"
@@ -21,7 +21,7 @@ import (
 	"github.com/tsic404/kos-diagnostics/tests/acceptance/fixture"
 )
 
-func TestTC1DiagnosticsPageAndExport(t *testing.T) {
+func TestDiagnosticsPage__OffersExportOnlyAndWithdrawsWhenDisabled(t *testing.T) {
 	world := fixture.Start(t)
 	shell := world.NewShell(t)
 	service := shell.Service()
@@ -234,11 +234,11 @@ func TestTC1DiagnosticsPageAndExport(t *testing.T) {
 	}
 }
 
-// TestTC1ActiveFailureConditionIsDegraded verifies that an object whose health is
+// TestDegradationRule__ListsAnActiveFailureCondition verifies that an object whose health is
 // an observed value but which carries an active failure condition still appears
 // in the degradation item, naming that condition and its remedy, and that the
 // stated rule covers both halves (DIAG-AC-1, DIAG-C-1, KOSD-C-53, KOSD-C-07).
-func TestTC1ActiveFailureConditionIsDegraded(t *testing.T) {
+func TestDegradationRule__ListsAnActiveFailureCondition(t *testing.T) {
 	world := fixture.Start(t)
 	page, failure := world.NewShell(t).Service().Read(context.Background(), fixture.Session(), product.PageDiagnostics)
 	if failure != nil {
@@ -274,12 +274,12 @@ func TestTC1ActiveFailureConditionIsDegraded(t *testing.T) {
 	}
 }
 
-// TestTC1PositiveConditionsAreNotFailures verifies that a True condition that
+// TestDegradationRule__IgnoresPositiveConditions verifies that a True condition that
 // reports a positive fact does not make a healthy object a degradation reason
 // and does not pull an application's chain into the evidence item, and that a
 // failure condition is still reported when a positive condition precedes it in
 // the list (DIAG-AC-1, DIAG-C-1, KOSD-C-53, KOSD-C-07).
-func TestTC1PositiveConditionsAreNotFailures(t *testing.T) {
+func TestDegradationRule__IgnoresPositiveConditions(t *testing.T) {
 	world := fixture.Start(t)
 	page, failure := world.NewShell(t).Service().Read(context.Background(), fixture.Session(), product.PageDiagnostics)
 	if failure != nil {
@@ -328,12 +328,12 @@ func TestTC1PositiveConditionsAreNotFailures(t *testing.T) {
 	}
 }
 
-// TestTC1ReconciledReasonIsAFailureCondition verifies that a kind whose
+// TestDegradationRule__ListsReconciledFailureReasons verifies that a kind whose
 // controller reports a failure only on Reconciled's reason still reaches the
 // degradation item with that type, its message and a specific remedy, and that
 // a blocked reason which is no failure is not promoted (DIAG-AC-1, DIAG-C-1,
 // KOSD-C-53, KOSD-C-07, KOSD-C-41).
-func TestTC1ReconciledReasonIsAFailureCondition(t *testing.T) {
+func TestDegradationRule__ListsReconciledFailureReasons(t *testing.T) {
 	world := fixture.Start(t)
 	page, failure := world.NewShell(t).Service().Read(context.Background(), fixture.Session(), product.PageDiagnostics)
 	if failure != nil {
@@ -385,12 +385,12 @@ func TestTC1ReconciledReasonIsAFailureCondition(t *testing.T) {
 	}
 }
 
-// TestTC1StorageFullIsAFailureCondition verifies that the volume's disk-full
+// TestDegradationRule__ListsStorageFullConditions verifies that the volume's disk-full
 // failure condition is reported like every other failure of its kind: a volume
 // whose health the kernel set to Unavailable reports StorageFull with its
 // message, and a recovered volume that still carries the condition stays
 // listed beside its Healthy health (DIAG-AC-1, DIAG-C-1, KOSD-C-53, KOSD-C-07).
-func TestTC1StorageFullIsAFailureCondition(t *testing.T) {
+func TestDegradationRule__ListsStorageFullConditions(t *testing.T) {
 	world := fixture.Start(t)
 	page, failure := world.NewShell(t).Service().Read(context.Background(), fixture.Session(), product.PageDiagnostics)
 	if failure != nil {
