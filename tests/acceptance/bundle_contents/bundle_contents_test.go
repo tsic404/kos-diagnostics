@@ -1,10 +1,10 @@
-// Package diagtc89 verifies DIAG-TC-89: the diagnostics page's export entry
+// Package bundlecontents verifies DIAG-TC-89: the diagnostics page's export entry
 // assembles a bundle for a degraded application that carries the five content
 // classes, locates the degradation reason at a concrete object, and carries
 // neither log content nor a credential value; the export leaves every stored
 // object field-identical (DIAG-AC-44, DIAG-C-1, KOSD-C-14, KOSD-C-26,
 // KOSD-C-64).
-package diagtc89
+package bundlecontents
 
 import (
 	"context"
@@ -22,7 +22,7 @@ import (
 	"github.com/tsic404/kos-diagnostics/tests/acceptance/fixture"
 )
 
-func TestTC89DiagnosticBundleContents(t *testing.T) {
+func TestExportBundle__CarriesDeclaredContentsWithoutCredentialsOrLogs(t *testing.T) {
 	world := fixture.Start(t)
 	ctx := context.Background()
 

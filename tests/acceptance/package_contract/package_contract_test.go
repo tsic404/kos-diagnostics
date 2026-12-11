@@ -1,9 +1,9 @@
-// Package kosdtc155 verifies that kos-diagnostics ships as an independently
+// Package packagecontract verifies that kos-diagnostics ships as an independently
 // installable extension package: the artifact carries the declaration in the
 // closed field set the framework fixes and the author SDK validates, its
 // digest covers the declaration and every asset the declaration names, and the
 // packaged declaration is the one the kernel loads (KOSD-AC-72, KOSD-TC-155).
-package kosdtc155
+package packagecontract
 
 import (
 	"archive/tar"
@@ -22,11 +22,11 @@ import (
 	"github.com/tsic404/kos-diagnostics"
 )
 
-// TestTC155ManifestFields checks the declaration's field set against SDK-C-3:
+// TestPackageManifest__CarriesTheClosedDeclaredFieldSet checks the declaration's field set against SDK-C-3:
 // the manifest carries no field the framework does not define, omits none of
 // the blocks KOSD-C-18 requires, and leaves apiGroup out because the product
 // contributes no object class.
-func TestTC155ManifestFields(t *testing.T) {
+func TestPackageManifest__CarriesTheClosedDeclaredFieldSet(t *testing.T) {
 	pkg, archive, err := diagnostics.Build(nil)
 	if err != nil {
 		t.Fatalf("build the extension package: %v", err)
@@ -96,10 +96,10 @@ func TestTC155ManifestFields(t *testing.T) {
 	}
 }
 
-// TestTC155PackageEntriesMatchDeclaration checks SDK-C-4: the package carries
+// TestPackageEntries__MatchTheDeclaredItems checks SDK-C-4: the package carries
 // exactly the declaration and the assets that declaration names. This product
 // declares no UI asset, so the bare package is the manifest and its digest.
-func TestTC155PackageEntriesMatchDeclaration(t *testing.T) {
+func TestPackageEntries__MatchTheDeclaredItems(t *testing.T) {
 	pkg, archive, err := diagnostics.Build(nil)
 	if err != nil {
 		t.Fatalf("build the extension package: %v", err)
@@ -144,10 +144,10 @@ func TestTC155PackageEntriesMatchDeclaration(t *testing.T) {
 	}
 }
 
-// TestTC155ManifestParsesAsTheKernelDeclaration checks that the manifest the
+// TestPackageManifest__ParsesAsTheKernelDeclaration checks that the manifest the
 // SDK validates is also the declaration the kernel reads: no field the kernel
 // does not know, no contribution lost in the wire form.
-func TestTC155ManifestParsesAsTheKernelDeclaration(t *testing.T) {
+func TestPackageManifest__ParsesAsTheKernelDeclaration(t *testing.T) {
 	declaration, err := diagnostics.Manifest()
 	if err != nil {
 		t.Fatalf("render the manifest: %v", err)
@@ -176,9 +176,9 @@ func TestTC155ManifestParsesAsTheKernelDeclaration(t *testing.T) {
 	}
 }
 
-// TestTC155DigestCoversManifestAndAssets checks SDK-C-4: the same input yields
+// TestPackageDigest__CoversManifestAndAssets checks SDK-C-4: the same input yields
 // the same digest, and an asset or a manifest change yields a different one.
-func TestTC155DigestCoversManifestAndAssets(t *testing.T) {
+func TestPackageDigest__CoversManifestAndAssets(t *testing.T) {
 	first, _, err := diagnostics.Build(nil)
 	if err != nil {
 		t.Fatalf("build the bare package: %v", err)
