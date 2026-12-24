@@ -33,6 +33,8 @@ make pack
 
 输出 `dist/kos-diagnostics.tar` 与 `dist/kos-diagnostics.tar.digest`。2026-12-11 在本机实测：摘要 `sha256:11a037534c032f514ca907f494a9f6eaddcb943c7239f58c0e94dc36f909cb50`。同一清单与资产总是产出同一结构与同一摘要。
 
+合入 `main` 或推送 `v*` 标签后，CI 的 `publish` 作业把同一包与 `.digest` 发布到 `ghcr.io/tsic404/kos-diagnostics`（标签 `main`、`sha-<提交短码>` 或标签名），可用 `oras pull ghcr.io/tsic404/kos-diagnostics:<tag>` 取回。
+
 ## 入口与观察终点
 
 E5 共通的包投递、组件创建、激活确认与清理只由 kosd 维护，唯一公开操作入口是 [kosd「扩展装载」](https://github.com/tsic404/kosd/blob/main/README.md#扩展装载)。本页不复制这些步骤：按该指南核对适用的 kosd、桌面与本应用制品版本、依赖和包摘要，只在已授权、隔离且可复位的测试集群操作；没有同版安全步骤、授权或环境前置时停止装载与删除，并记录缺项与未执行步骤。
